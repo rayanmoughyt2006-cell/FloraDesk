@@ -6,3 +6,9 @@ import {sameprice, samestock, sametype} from "./util.js"
 sameprice(test)
 samestock(test)
 sametype(test)
+
+// import pour affiche les carts 
+
+import { afichagecart } from "./ui.js";
+
+afichagecart(test)
