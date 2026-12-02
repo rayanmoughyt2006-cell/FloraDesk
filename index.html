@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk</title>
+    <script type="module" src="js/main.js" defer></script>
+    <script src="https://cdn.tailwindcss.com"></script>   
+</head>
+<body>
+    <header>
+    <nav id="nav" class="fixed top-0 left-0 w-full h-[100px] bg-green-900 z-50 flex justify-between items-center px-6">
+        <img src="floradesk-logo-light.svg" alt="logo"  height="200px" class="w-[200px] h-[200px] md:w-[150px] lg:w-[200px]">
+        <ul id="ulnav" class="hidden md:flex items-center gap-6 text-white text-xl font-bold lg:gap-12">
+            <li><a href="">Tableau de bord</a></li>
+            <li><a href="">Météo</a></li>
+            <li><a href="">Inventaire</a></li>
+            <li><button class="bg-green-300 rounded-[10px] w-[120px] h-[60px] text-xl text-black font-bold">Ajouter</button></li>
+        </ul>
+    </nav>
+</header>
+    <main id="main"  class=" pt-[100px] min-h-screen bg-green-200 p-[10px] flex flex-col  gap-10">
+        <section id="dashbord">
+            <div class="grid grid-cols-1  md:grid-cols-2 lg:grid-cols-3 gap-6 p-6">
+                <div class="w-full h-[120px] rounded-[10px] grid">
+                    <div id="totalvalue" class="bg-green-600 rounded-[10px]"></div>
+                </div>
+                <div class="w-full h-[120px] rounded-[20px] grid">
+                     <div id="totalStock" class="bg-green-500 rounded-[10px]"></div>
+                 </div>
+                <div id="totaltype" class="w-full h-[120px]  grid ">
+                     <div class="bg-green-400 rounded-[10px]"></div>
+                </div>
+            </div>
+        </section>  
+        <section id="weather" class="flex justify-center">
+            <div class="w-full max-w-[1200px] h-[200px] rounded-[10px] bg-green-700 ">
+            </div>
+        </section>
+    </main>
+</body>
+</html>
