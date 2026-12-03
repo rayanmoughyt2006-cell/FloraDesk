@@ -14,5 +14,5 @@ afichagecart(test)
 
 
 ///// test 
-import { getwheather } from "./fetch.js";
+import { getwheather } from "./ui.js";
 getwheather()

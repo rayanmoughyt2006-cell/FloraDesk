@@ -1,10 +1,9 @@
-export function afichagecart(object){
-    const divprincepal = document.getElementById("carts")
+export function afichagecart(object) {
+  const divprincepal = document.getElementById("carts");
 
-    for(let e of object)
-    {
-        const div = document.createElement("div")
-        div.innerHTML = `<div
+  for (let e of object) {
+    const div = document.createElement("div");
+    div.innerHTML = `<div
             id="cart"
             class="h-[400px] w-full flex flex-col rounded-[10px] overflow-hidden">
             <div id="img" class="h-1/2 w-full">
@@ -37,7 +36,35 @@ export function afichagecart(object){
         </div>
 
             </div>
-          </div>`
-          divprincepal.appendChild(div)
+          </div>`;
+    divprincepal.appendChild(div);
+  }
+}
+
+import { weather, buildweather } from "./fetch.js";
+
+export async function getwheather() {
+  const form = document.getElementById("formweather");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    let result;
+    const selctville = document.getElementById("selectville").value;
+    const inpville = document.getElementById("inpville").value.trim();
+    if (!selctville) {
+      if (!inpville) return;
+      result = await weather(inpville);
+    } else {
+      result = await weather(selctville);
     }
+    let temp = await buildweather(result[0].latitude, result[0].longitude);
+    
+    affichweather(temp, (selctville || inpville))
+  });
+}
+
+function affichweather(objet, nameOfcity) {
+  const temp = document.getElementById("tempt");
+  const informationweather = document.getElementById("infrmation");
+temp.textContent = `${objet.apparent_temperature} °C`;
+informationweather.textContent = `${nameOfcity} Vent : ${objet.wind_speed_10m} Km/h  precipitation : ${objet.precipitation}mm`;
 }

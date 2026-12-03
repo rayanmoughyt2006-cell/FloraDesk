@@ -1,4 +1,4 @@
-async function weather(nameOfcity) {    
+export async function weather(nameOfcity) {    
   try {
     let response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${nameOfcity}&count=1&language=fr&format=json`);
     if (!response.ok) throw new Error(response.status);
@@ -18,25 +18,4 @@ export async function buildweather(latitude, longitude) {
     }catch(error){
         console.log(error.message)
     }    
-}
-
-
-
-export async function getwheather(){
-    const form = document.getElementById("formweather")
-     form.addEventListener("submit", async(e)=>{
-        e.preventDefault();
-        let result;
-        const selctville = document.getElementById("selectville").value
-        const inpville = document.getElementById("inpville").value.trim();
-        if(!selctville){
-            if(!inpville) return;
-             result = await weather(inpville)
-        }
-        else{
-             result = await weather(selctville)
-        }
-        buildweather(result[0].latitude , result[0].longitude)
-       
-    })
 }
