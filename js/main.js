@@ -12,7 +12,7 @@ sametype(test)
 import { afichagecart } from "./ui.js";
 afichagecart(test)
 
-////
-import { getwheather } from "./fetch.js";
 
+///// test 
+import { getwheather } from "./fetch.js";
 getwheather()
