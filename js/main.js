@@ -10,5 +10,9 @@ sametype(test)
 // import pour affiche les carts 
 
 import { afichagecart } from "./ui.js";
-
 afichagecart(test)
+
+////
+import { getwheather } from "./fetch.js";
+
+getwheather()

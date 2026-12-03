@@ -57,7 +57,7 @@
       </section>
 
       <section id="weather" class="flex justify-center">
-        <div class="w-full max-w-[1400px] h-auto rounded-[10px] bg-green-700">
+        <form  id="formweather"class="w-full max-w-[1400px] h-auto rounded-[10px] bg-green-700">
           <div>
             <p class="text-3xl text-green-300 p-6 font-bold">
               Météo de la pépinière
@@ -65,14 +65,17 @@
           </div>
           <div class="p-[16px] flex flex-col gap-6">
             <div>
-              <label for="select" class="text-xl font-bold text-green-300"
+              <label for="selectville" class="text-xl font-bold text-green-300"
                 >Ville</label
               >
               <select
                 name=""
-                id="select"
+                id="selectville"
                 class="w-full rounded-xl border-2 border-green-300 bg-green-300 px-4 py-3 text-green-700 outline-none transition duration-300 focus:border-green-700 focus:ring-2 focus:ring-green-200 cursor-pointer hover:bg-green-400"
               >
+              <option value="" class="bg-gray-500">Choisir une ville
+
+              </option>
                 <option
                   value="Casablanca"
                   class="bg-green-900 text-green-300 p-[10px] rounded-[10px]"
@@ -80,7 +83,7 @@
                   casablanca
                 </option>
                 <option
-                  value="Jadida"
+                  value="EL Jadida"
                   class="bg-green-900 text-green-300 p-[10px] rounded-[10px]"
                 >
                   Jadida
@@ -98,13 +101,13 @@
                   Nador
                 </option>
                 <option
-                  value="Youssefia"
+                  value="Youssoufia"
                   class="bg-green-900 text-green-300 p-[10px] rounded-[10px]"
                 >
                   Youssefia
                 </option>
                 <option
-                  value="Marrekech"
+                  value="Marrakech"
                   class="bg-green-900 text-green-300 p-[10px] rounded-[10px]"
                 >
                   Marrekech
@@ -121,15 +124,16 @@
               type="text"
               name=""
               id="inpville"
-              placeholder="Autre Ville"
+              placeholder="Autre Ville ..."
               class="w-full h-[40px] rounded-[10px] border-2 border-green-500 bg-green-300 px-4 text-gray-700 placeholder-green-500 outline-none transition duration-300 focus:border-green-700 focus:ring-2 focus:ring-green-200 hover:bg-green-400"
             />
-          </div>
-        </div>
+            <button id="startrecherche" type="submit" class="bg-green-400 w-full h-[40px] text-green-900 rounded-[10px] text-bold text-xl"> Chercher </button>
+            
+          </form>
       </section>
 
       <section id="rechrche">
-        <div
+        <form
           class="grid grid-rows-1 p-6 gap-5 w-full h-auto bg-green-600 rounded-[10px] md:grid-cols-2 lg:grid-cols-4"
         >
           <input
@@ -163,20 +167,21 @@
           </select>
           <button
             id="ajouter"
-            class="bg-green-200 rounded-[10px] w-full h-[40px] text-xl text-green-900 font-bold"
+            class="bg-green-400 rounded-[10px] w-full h-[40px] text-xl text-green-900 "
           >
             Ajouter une plante
           </button>
-        </div>
+        </form>
       </section>
 
       <section id="affichage">
         <div
           id="carts"
-          class="grid grid-cols-2 gap-[10px] p-[10px] md:grid-cols-3 lg:grid-cols-4">
-          
+          class="grid grid-cols-1 gap-[30px] p-[10px] md:grid-cols-2 lg:grid-cols-4">
         </div>
       </section>
+
+
     </main>
   </body>
 </html>
