@@ -44,11 +44,12 @@ export function afichagecart(object) {
     button.addEventListener('click',(e)=>{
         {
           if(confirm("Cette carte sera effacee avec toutes les information relatives a cette palnte"))
-          e.target.closest(".cart").remove()
+          e.target.closest(".everycart").remove()
         }
     })
   })
 }
+
 
 import { weather, buildweather } from "./fetch.js";
 
@@ -91,4 +92,20 @@ btnajoute.forEach(btn => {
 })
 }
 
+// sectoin de recherche
 
+ export function recherche(objet){
+   const nptvalue = document.getElementById("filtre")
+   const espace = document.getElementById("carts")
+
+   nptvalue.addEventListener("input", ()=>{
+     let text =  nptvalue.value.toLowerCase().trim();
+   let arr  = objet.filter(ar => ar.scientificName.toLowerCase().includes(text) || ar.name.toLowerCase().includes(text) )
+   afichagecart(arr)
+   if(arr.length === 0){
+    espace.innerHTML = "<p>Il n'y pas d'plant correspondant au nom que vous demandez</p>"
+    espace.className = "flex flex-cols justify-center items-center p-[10px] gap-[10px]"
+   }
+   })
+ }  
+    // inptrecherche.addEventListener("input", debounce())
