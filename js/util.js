@@ -28,8 +28,6 @@ export function samestock(objet) {
     totalstock.append(p, p2);
 }
 
-
-
 export function sametype(objet) {
     const totaltype = document.getElementById("totaltype");
     const p = document.createElement("p")
@@ -42,3 +40,5 @@ export function sametype(objet) {
 
     
 }
+
+

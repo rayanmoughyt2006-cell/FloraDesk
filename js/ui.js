@@ -1,11 +1,12 @@
 export function afichagecart(object) {
   const divprincepal = document.getElementById("carts");
-
+  divprincepal.innerHTML = ""
   for (let e of object) {
     const div = document.createElement("div");
+    div.className = "everycart"
     div.innerHTML = `<div
-            id="cart"
-            class="h-[400px] w-full flex flex-col rounded-[10px] overflow-hidden">
+            id=""
+            class="cart h-[400px] w-full flex flex-col rounded-[10px] overflow-hidden">
             <div id="img" class="h-1/2 w-full">
               <img
                 src=${e.image}
@@ -21,15 +22,13 @@ export function afichagecart(object) {
                 <p id="prixandstock" class="text-m text-green-700 font-semibold">${e.quantity} en Stock : ${e.price} DH</p>
               </div>
 
-
-             
         <div id="cartbtn" class="flex flex-wrap gap-2 w-full mt-4">
 
            <button class="flex-1 min-w-0 px-3 h-10 rounded-lg text-white font-semibold text-sm bg-green-500 hover:bg-green-900 transition">
                Modifier
            </button>    
 
-           <button class="flex-1 min-w-0 px-3 h-10 rounded-lg text-white font-semibold text-sm bg-green-500 hover:bg-green-900 transition">
+           <button  class="btnsupprime flex-1 min-w-0 px-3 h-10 rounded-lg text-white font-semibold text-sm bg-green-500 hover:bg-green-900 transition ">
               Supprimer
            </button>
 
@@ -39,6 +38,16 @@ export function afichagecart(object) {
           </div>`;
     divprincepal.appendChild(div);
   }
+
+  const buttons = document.querySelectorAll(".btnsupprime")
+  buttons.forEach((button)=>{
+    button.addEventListener('click',(e)=>{
+        {
+          if(confirm("Cette carte sera effacee avec toutes les information relatives a cette palnte"))
+          e.target.closest(".cart").remove()
+        }
+    })
+  })
 }
 
 import { weather, buildweather } from "./fetch.js";
@@ -68,3 +77,18 @@ function affichweather(objet, nameOfcity) {
 temp.textContent = `${objet.apparent_temperature} °C`;
 informationweather.textContent = `${nameOfcity} Vent : ${objet.wind_speed_10m} Km/h  precipitation : ${objet.precipitation}mm`;
 }
+
+
+export function dailog(){
+  const btnajoute = document.querySelectorAll("#btnajouter")
+  const dailog = document.getElementById("popup")
+
+btnajoute.forEach(btn => {
+   btn.addEventListener("click", (e)=>{
+    e.preventDefault()
+    dailog.showModal();
+  })
+})
+}
+
+

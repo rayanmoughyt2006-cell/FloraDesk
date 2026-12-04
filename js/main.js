@@ -13,6 +13,12 @@ import { afichagecart } from "./ui.js";
 afichagecart(test)
 
 
-///// test 
+// import function de build fetch de meteo
 import { getwheather } from "./ui.js";
 getwheather()
+
+// import function da affichage de formel d ajoute
+
+import { dailog } from "./ui.js";
+dailog();
+
