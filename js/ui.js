@@ -108,4 +108,15 @@ btnajoute.forEach(btn => {
    }
    })
  }  
-    // inptrecherche.addEventListener("input", debounce())
+
+export function recherchecategeri(objet){
+const ctegri = document.getElementById("filtrecatgre").value
+let arr = []
+if(ctegri == Indoor){arr = objet.filter(ar=>ar.category === "Plante d'intérieur" )}
+else if(ctegri === aromatic){arr = objet.filter(ar=>ar.category === "Aromatique" )}
+else if(ctegri === Fruit){arr = objet.filter(ar=>ar.category === "Arbre fruitier" )}
+else if(ctegri === Succulente){arr = objet.filter(ar=>ar.category === "Succulente" )}
+  else if(ctegri === fleurs){arr = objet.filter(ar=>ar.category === "Plante ornementale" )}
+return arr;
+}
+//  inptrecherche.addEventListener("input", debounce())
