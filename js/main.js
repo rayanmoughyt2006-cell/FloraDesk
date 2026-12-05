@@ -1,6 +1,7 @@
 // import data from planit.json in main.js 
 import { fetchjson } from "./data.js";
 let data = await fetchjson();
+let result = [...data]
 console.log(data)
 
 // import function daffichaje des statistique from util.js
@@ -23,5 +24,8 @@ getwheather()
 dailog();
 
 // import function de recherche
+document.getElementById("filtre").addEventListener("input", ()=>recherche(result))
+document.getElementById("filtrecatgre").addEventListener("change",()=> recherche(result))
+document.getElementById("filtealpha").addEventListener("change", ()=> recherche(result))
 
-recherche(data)
+

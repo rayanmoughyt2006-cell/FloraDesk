@@ -1,9 +1,9 @@
 export function afichagecart(object) {
   const divprincepal = document.getElementById("carts");
-  divprincepal.innerHTML = ""
+  divprincepal.innerHTML = "";
   for (let e of object) {
     const div = document.createElement("div");
-    div.className = "everycart"
+    div.className = "everycart";
     div.innerHTML = `<div
             id=""
             class="cart h-[400px] w-full flex flex-col rounded-[10px] overflow-hidden">
@@ -39,17 +39,20 @@ export function afichagecart(object) {
     divprincepal.appendChild(div);
   }
 
-  const buttons = document.querySelectorAll(".btnsupprime")
-  buttons.forEach((button)=>{
-    button.addEventListener('click',(e)=>{
-        {
-          if(confirm("Cette carte sera effacee avec toutes les information relatives a cette palnte"))
-          e.target.closest(".everycart").remove()
-        }
-    })
-  })
+  const buttons = document.querySelectorAll(".btnsupprime");
+  buttons.forEach((button) => {
+    button.addEventListener("click", (e) => {
+      {
+        if (
+          confirm(
+            "Cette carte sera effacee avec toutes les information relatives a cette palnte",
+          )
+        )
+          e.target.closest(".everycart").remove();
+      }
+    });
+  });
 }
-
 
 import { weather, buildweather } from "./fetch.js";
 
@@ -67,56 +70,67 @@ export async function getwheather() {
       result = await weather(selctville);
     }
     let temp = await buildweather(result[0].latitude, result[0].longitude);
-    
-    affichweather(temp, (selctville || inpville))
+
+    affichweather(temp, selctville || inpville);
   });
 }
 
 function affichweather(objet, nameOfcity) {
   const temp = document.getElementById("tempt");
   const informationweather = document.getElementById("infrmation");
-temp.textContent = `${objet.apparent_temperature} °C`;
-informationweather.textContent = `${nameOfcity} Vent : ${objet.wind_speed_10m} Km/h  precipitation : ${objet.precipitation}mm`;
+  temp.textContent = `${objet.apparent_temperature} °C`;
+  informationweather.textContent = `${nameOfcity} Vent : ${objet.wind_speed_10m} Km/h  precipitation : ${objet.precipitation}mm`;
 }
 
+export function dailog() {
+  const btnajoute = document.querySelectorAll("#btnajouter");
+  const dailog = document.getElementById("popup");
 
-export function dailog(){
-  const btnajoute = document.querySelectorAll("#btnajouter")
-  const dailog = document.getElementById("popup")
-
-btnajoute.forEach(btn => {
-   btn.addEventListener("click", (e)=>{
-    e.preventDefault()
-    dailog.showModal();
-  })
-})
+  btnajoute.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      dailog.showModal();
+    });
+  });
 }
 
 // sectoin de recherche
 
- export function recherche(objet){
-   const nptvalue = document.getElementById("filtre")
-   const espace = document.getElementById("carts")
+export function recherche(objet) {
+  const nptvalue = document.getElementById("filtre");
+  const espace = document.getElementById("carts");
+  const sort = document.getElementById("filtealpha").value
+  const ctegri = document.getElementById("filtrecatgre").value;
 
-   nptvalue.addEventListener("input", ()=>{
-     let text =  nptvalue.value.toLowerCase().trim();
-   let arr  = objet.filter(ar => ar.scientificName.toLowerCase().includes(text) || ar.name.toLowerCase().includes(text) )
-   afichagecart(arr)
-   if(arr.length === 0){
-    espace.innerHTML = "<p>Il n'y pas d'plant correspondant au nom que vous demandez</p>"
-    espace.className = "flex flex-cols justify-center items-center p-[10px] gap-[10px]"
-   }
-   })
- }  
+  let arr = [];
+  let text = nptvalue.value.toLowerCase().trim();
 
-export function recherchecategeri(objet){
-const ctegri = document.getElementById("filtrecatgre").value
-let arr = []
-if(ctegri == Indoor){arr = objet.filter(ar=>ar.category === "Plante d'intérieur" )}
-else if(ctegri === aromatic){arr = objet.filter(ar=>ar.category === "Aromatique" )}
-else if(ctegri === Fruit){arr = objet.filter(ar=>ar.category === "Arbre fruitier" )}
-else if(ctegri === Succulente){arr = objet.filter(ar=>ar.category === "Succulente" )}
-  else if(ctegri === fleurs){arr = objet.filter(ar=>ar.category === "Plante ornementale" )}
-return arr;
+  arr = objet.filter(
+    ar =>
+      ar.scientificName.toLowerCase().includes(text) ||
+      ar.name.toLowerCase().includes(text)
+  );
+
+
+  if (ctegri !== "all") {
+    arr = arr.filter(ar => ar.category == ctegri);
+  }
+
+
+  if(sort == "A-Z"){arr.splite("").sort((a,b)=> a.name - b.name).join("")}
+  else if(sort == "Z-A"){arr.splite("").sort((a,b)=> b.name - a.name).join("")}
+  else if(sort == "price-high"){arr.sort((a,b)=> b.price - a.price)}
+  else if(sort == "price-low"){arr.sort((a,b)=> a.price - b.price)}
+  else if(sort == "stock-low"){arr.sort((a,b)=> b.quantity - a.quantity)}
+  else if(sort == "stock-high"){arr.sort((a,b)=> a.quantity - b.quantity)}
+
+
+
+
+  afichagecart(arr);
+
+  if (arr.length === 0) {
+    espace.innerHTML =
+      "<p>Il n'y pas d'plant correspondant au nom que vous demandez</p>";
+  }
 }
-//  inptrecherche.addEventListener("input", debounce())
