@@ -78,8 +78,9 @@ export async function getwheather() {
 function affichweather(objet, nameOfcity) {
   const temp = document.getElementById("tempt");
   const informationweather = document.getElementById("infrmation");
-  temp.textContent = `${objet.apparent_temperature} °C`;
-  informationweather.textContent = `${nameOfcity} Vent : ${objet.wind_speed_10m} Km/h  precipitation : ${objet.precipitation}mm`;
+  temp.textContent = `${objet.temperature_2m} °C`;
+  informationweather.textContent = `${nameOfcity} Vent : ${objet.wind_speed_10m} Km/h  precipitation : ${objet.precipitation_probability
+}%`;
 }
 
 export function dailog() {
@@ -117,15 +118,15 @@ export function recherche(objet) {
   }
 
 
-  if(sort == "A-Z"){arr.splite("").sort((a,b)=> a.name - b.name).join("")}
-  else if(sort == "Z-A"){arr.splite("").sort((a,b)=> b.name - a.name).join("")}
+  if(sort == "A-Z"){arr.sort((a,b)=> a.name.toLowerCase().localeCompare(b.name.toLowerCase()))}
+  else if(sort == "Z-A"){arr.sort((a,b)=> b.name.toLowerCase().localeCompare(a.name.toLowerCase()))}
   else if(sort == "price-high"){arr.sort((a,b)=> b.price - a.price)}
   else if(sort == "price-low"){arr.sort((a,b)=> a.price - b.price)}
   else if(sort == "stock-low"){arr.sort((a,b)=> b.quantity - a.quantity)}
   else if(sort == "stock-high"){arr.sort((a,b)=> a.quantity - b.quantity)}
 
 
-
+console.log(arr)
 
   afichagecart(arr);
 

@@ -183,21 +183,21 @@
 
 
 
-      <dialog id="popup" class="flex-col">
-        <h1> Ajouter une plante </h1>
-        <form action="">
+      <dialog id="popup" class="flex-col p-[15px] gap-[30px] w-[1000px] h-auto rounded-[10px] bg-green-200">
+        <h1 class="text-bold text-green-700"> Ajouter une plante </h1>
+        <form action="" class="flex flex-col p-[30px] gap-[20px] ">
 
-          <div>
+          <div class="flex flex-col gap-[10px]">
             <label for="popupname">Nom</label>
             <input type="text" id="popupname">
           </div>
 
-          <div>
-            <label for=""> Nom scientifique </label>
+          <div class="flex flex-col gap-[10px]">
+            <label for="popupnamesenceis"> Nom scientifique </label>
             <input type="text" id="popupnamesenceis">
           </div>
 
-          <div>
+          <div class="flex flex-col gap-[10px]">
             <label for="Category">exposition</label>
             <select name="category" id="category">
               <option value="Aromatique"> Aromatique </option>
@@ -207,7 +207,7 @@
             </select>
           </div>
 
-          <div>
+          <div class="flex flex-col gap-[10px]">
             <label for="exposition">exposition</label>
             <select name="exposition" id="exposition">
               <option value="Mi-ombre"> Mi-ombre </option>
@@ -216,22 +216,27 @@
             </select>
           </div>
           
-          <div>
+         
+          
+          <div class="flex gap-[20px] justify-between"> 
+
+             <div class="flex flex-col gap-[10px]">
             <label for="Quantité"> Quantité </label>
             <input type="text" id="Quantité">
           </div>
-          
-          <div>
-            <label for="Prix unitaire (DH)">Prix unitaire (DH)</label>
-            <input type="text" name="" id="Prixunitaire">
-          </div>
 
-          <div>
-            <label for="URL">URL image (optionnel)</label>
-            <input type="text" id="URL">
-          </div>
+            <div class="flex flex-col gap-[10px]">
+              <label for="Prix unitaire (DH)">Prix unitaire (DH)</label>
+              <input type="text" name="" id="Prixunitaire" class="bg-red-500">
+            </div>
 
-          <div id="btn">
+          </div>
+          <div class="flex flex-col ">
+              <label for="URL" >URL image (optionnel)</label>
+              <input type="text" class="bg-red-500" id="URL">
+            </div>
+
+          <div id="btn" class="flex gap-[20px]">
             <button id="dailogajt"class=""> Enregistrer </button>
             <button id="dailoganuuler" class=""> Annuler </button>
           </div>

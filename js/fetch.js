@@ -11,9 +11,10 @@ export async function weather(nameOfcity) {
 
 export async function buildweather(latitude, longitude) {
     try{
-        let res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&timezone=auto`)
+        let res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation,precipitation_probability`)
         if(!res.ok)throw new Error (res.status)
             let data = await res.json()
+          console.log(data.current)
         return data.current;
     }catch(error){
         console.log(error.message)
