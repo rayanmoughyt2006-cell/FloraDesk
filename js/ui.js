@@ -86,6 +86,8 @@ function affichweather(objet, nameOfcity) {
 export function dailog() {
   const btnajoute = document.querySelectorAll("#btnajouter");
   const dailog = document.getElementById("popup");
+  const btnannuler = document.getElementById("dailoganuuler")
+
 
   btnajoute.forEach((btn) => {
     btn.addEventListener("click", (e) => {
@@ -93,7 +95,13 @@ export function dailog() {
       dailog.showModal();
     });
   });
+
+  btnannuler.addEventListener("click", (e)=>{
+    e.preventDefault()
+    dailog.close();
+    })
 }
+
 
 // sectoin de recherche
 
@@ -134,4 +142,47 @@ console.log(arr)
     espace.innerHTML =
       "<p>Il n'y pas d'plant correspondant au nom que vous demandez</p>";
   }
+}
+
+export function ajoutecart(objet) {
+  const form = document.getElementById("formelajuote");
+  const dailog = document.getElementById("popup");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    console.log(true);
+    let arr = {};
+
+    const ajtname = document.getElementById("popupname").value;
+    const ajtnamesenceis = document.getElementById("popupnamesenceis").value;
+    const ajtcatg = document.getElementById("category").value;
+    const ajtexpositoin = document.getElementById("exposition").value;
+    const ajtquentity = document.getElementById("Quantite").value;
+    const ajtprix = document.getElementById("Prixuntaire").value;
+    const ajturl = document.getElementById("URL").value || "images/default-plant.jpg"
+
+    if (
+      !ajtname ||
+      !ajtnamesenceis ||
+      !ajtcatg ||
+      !ajtexpositoin ||
+      !ajtquentity ||
+      !ajtprix
+    ){return}
+      
+    arr.name = ajtname;
+    arr.scientificName = ajtnamesenceis;
+    arr.category = ajtcatg;
+    arr.exposition = ajtexpositoin;
+    arr.quantity = ajtquentity;
+    arr.price = ajtprix;
+    arr.image = ajturl;
+    console.log(arr)
+    objet.push(arr);
+    afichagecart(objet);
+    dailog.close();
+    form.reset();
+  });
+  console.log(false);
 }

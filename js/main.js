@@ -12,7 +12,7 @@ sametype(data)
 
 // import pour affiche les carts 
 
-import { afichagecart, dailog , getwheather , recherche } from "./ui.js";
+import { afichagecart, dailog , getwheather , recherche ,ajoutecart} from "./ui.js";
 afichagecart(data)
 
 
@@ -29,3 +29,6 @@ document.getElementById("filtrecatgre").addEventListener("change",()=> recherche
 document.getElementById("filtealpha").addEventListener("change", ()=> recherche(result))
 
 
+// test import function fe ajoute 
+ 
+ajoutecart(data)
