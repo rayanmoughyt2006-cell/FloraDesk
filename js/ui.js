@@ -251,19 +251,50 @@ export function Modifier(objet) {
       document.getElementById("mQuantite").value = values[0];
       document.getElementById("mPrixuntaire").value = values[1];
       document.getElementById("mURL").value = cart.querySelector("img").src;
+
+
       popup.showModal();
+
+
       const form = popup.querySelector("form");
 
-      form.addEventListener("click", (event) => {
+      form.addEventListener("submit", (event) => {
         event.preventDefault();
         const newName = document.getElementById("mpopupname").value;
-        const newDescription =
-          document.getElementById("mpopupnamesenceis").value;
+        const newDescription =document.getElementById("mpopupnamesenceis").value;
         const newCategory = document.getElementById("mcategory").value;
         const newExposition = document.getElementById("mexposition").value;
         const newQuantity = document.getElementById("mQuantite").value;
         const newPrice = document.getElementById("mPrixuntaire").value;
         const newURL = document.getElementById("mURL").value;
+
+
+
+        if (!/^[a-zA-ZÀ-ÿ' -]{2,60}$/.test(newName)) {
+      alert("Nom invalide");
+      return;
+    }
+    if (!/^$|^[a-zA-Z -]{3,60}$/.test(newDescription)) {
+      alert("Catégorie invalide");
+      return;
+    }
+    if (!/^$|^[a-zA-Z -]{3,60}$/.test(newExposition)) {
+      alert("Exposition invalide");
+      return;
+    }
+    if (!/^[0-9]+$/.test(newQuantity)) {
+      alert("Quantité invalide");
+      return;
+    }
+    if (!/^[0-9]+(.[0-9]{1,2})?$/.test(newPrice)) {
+      alert("Prix invalide");
+      return;
+    }
+    if (!/^$|^https?:\/\/.+$/i.test(newURL)) {
+      alert("URL image invalide");
+      return;
+    }
+
         cart.querySelectorAll("p")[0].innerText = newName;
         cart.querySelectorAll("p")[1].innerText = newDescription;
         cart.querySelectorAll("p")[2].innerText =
@@ -275,7 +306,11 @@ export function Modifier(objet) {
           category: newCategory,
           exposition: newExposition,
         });
+
+
         popup.close();
+
+        
       });
     });
   });
