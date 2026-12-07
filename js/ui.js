@@ -19,7 +19,7 @@ export function afichagecart(object) {
               <div class="flex flex-col gap-[7px]">
                 <p id="nomplant" class="text-xl text-green-800 font-bold">${e.name}</p>
                 <p id="namscient" class="text-base  text-green-800 font-semibold">${e.scientificName}</p>
-                <p id="prixandstock" class="text-m text-green-700 font-semibold">${e.quantity} en Stock : ${e.price} DH</p>
+                <p id="prixandstock" class="text-m text-green-700 font-semibold">${e.quantity} en Stock  --------   ${e.price} DH</p>
               </div>
               ${e.quantity < 5 ?` <p class="text-red-500 font-xl">Stock critique </p> `: ""}
         <div id="cartbtn" class="flex flex-wrap gap-2 w-full mt-4">
@@ -61,6 +61,7 @@ export async function getwheather() {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const text = document.getElementById("infrmation");
+    text.classList = ""
     text.textContent = "chargement...";
 
     let result;
@@ -68,14 +69,15 @@ export async function getwheather() {
     const inpville = document.getElementById("inpville").value.trim();
     if (!selctville) {
       if (!inpville) return;
+      text.classList = `text-green-200 text-xl font-semibold `
       result = await weather(inpville);
     } else {
+       text.classList = `text-green-200 text-xl font-semibold `
       result = await weather(selctville);
     }
     if (!result) {
       text.textContent = "APi Error or city Not Found!";
-      text.classList = ` bg-red-100 text-red-700
-p-3 rounded-lg text-sm border border-red-200`;
+      text.classList = ` bg-red-100 text-red-700 p-3 rounded-lg text-sm border border-red-200`;
     }
     let temp = await buildweather(result[0].latitude, result[0].longitude);
     affichweather(temp, selctville || inpville);
@@ -282,11 +284,15 @@ export function Modifier(objet) {
       alert("Exposition invalide");
       return;
     }
+    // if (!/^$|^[a-zA-Z -]{3,60}$/.test(newExpositio)) {
+    //   alert("Exposition invalide");
+    //   return;
+    // }
     if (!/^[0-9]+$/.test(newQuantity)) {
       alert("Quantité invalide");
       return;
     }
-    if (!/^[0-9]+(.[0-9]{1,2})?$/.test(newPrice)) {
+    if (!/^[1-9]+(.[0-9]{1,2})?$/.test(newPrice)) {
       alert("Prix invalide");
       return;
     }
@@ -301,16 +307,9 @@ export function Modifier(objet) {
           `${newQuantity} en Stock : ${newPrice} DH`;
         cart.querySelector("img").src = newURL;
 
-        Object.assign(data, {
-          name: newName,
-          category: newCategory,
-          exposition: newExposition,
-        });
-
-
         popup.close();
 
-        
+
       });
     });
   });
