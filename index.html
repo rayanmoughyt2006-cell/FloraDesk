@@ -19,13 +19,18 @@
           height="200px"
           class="w-[200px] h-[200px] md:w-[150px] lg:w-[200px]"
         />
+         <button id="burger" class="md:hidden flex flex-col gap-2">
+      <span class="w-8 h-1 bg-white rounded md:hidden lg:hidden"></span>
+      <span class="w-8 h-1 bg-white rounded"></span>
+      <span class="w-8 h-1 bg-white rounded"></span>
+    </button>
         <ul
           id="ulnav"
           class="hidden md:flex items-center gap-6 text-white text-xl font-bold lg:gap-12"
         >
-          <li><a href="">Tableau de bord</a></li>
-          <li><a href="">Météo</a></li>
-          <li><a href="">Inventaire</a></li>
+          <li><a href="#dashbord">Tableau de bord</a></li>
+          <li><a href="#weather">Météo</a></li>
+          <li><a href="#rechrche">Inventaire</a></li>
           <li>
             <button id="btnajouter" class="bg-green-300 rounded-[10px] w-[120px] h-[60px] text-xl text-black font-bold">
               Ajouter
@@ -198,12 +203,12 @@
           </div>
 
           <div class="flex flex-col gap-[10px]">
-            <label for="Category" >exposition</label>
+            <label for="Category" >Category</label>
             <select name="category" id="category" class="h-[40px] rounded-[10px] bg-green-400">
               <option value="Aromatique"> Aromatique </option>
               <option value=" Plante d'intérieur "> Plante d'intérieur </option>
               <option value="Arbre fruitier"> Arbre fruitier </option>
-              <option value=""> Plante ornementale </option>
+              <option value="Plante ornementale"> Plante ornementale </option>
             </select>
           </div>
 
@@ -243,6 +248,79 @@
         </form>
       </dialog>
 
+
+         <dialog id="popupmodifeir" class="flex-col p-[15px] gap-[30px] w-[1000px] h-[500px] rounded-[10px] bg-green-200">
+        <h1 class="text-bold text-green-700"> Ajouter une plante </h1>
+        <form action="" id="formelmodiferi" class="flex flex-col p-[30px] gap-[20px] h-auto">
+
+          <div class="flex flex-col gap-[10px]">
+            <label for="popupname">Nom</label>
+            <input type="text" id="mpopupname"  class=" p-[15px] h-[40px] rounded-[10px]" placeholder="Enter Le nom de palint">
+          </div>
+
+          <div class="flex flex-col gap-[10px]">
+            <label for="popupnamesenceis"> Nom scientifique </label>
+            <input type="text" id="mpopupnamesenceis" class="h-[40px] rounded-[10px] p-[10px] " placeholder="Enter le Nom scientifique">
+          </div>
+
+          <div class="flex flex-col gap-[10px]">
+            <label for="Category" > Category </label>
+            <select name="category" id="mcategory" class="h-[40px] rounded-[10px] bg-green-400">
+              <option value="Aromatique"> Aromatique </option>
+              <option value="Plante d'intérieur"> Plante d'intérieur </option>
+              <option value="Arbre fruitier"> Arbre fruitier </option>
+              <option value="Plante ornementale"> Plante ornementale </option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-[10px]">
+            <label for="exposition">exposition</label>
+            <select name="exposition" id="mexposition" class="h-[40px] rounded-[10px] bg-green-300">
+              <option value="Mi-ombre">Mi-ombre</option>
+              <option value="Ombre">Ombre</option>
+              <option value="Lumière indirecte">Lumière indirecte</option>
+              <option value="Plein soleil">Plein soleil</option>
+            </select>
+          </div>
+          
+         
+          
+          <div class="flex gap-[20px] justify-between"> 
+
+             <div class="flex flex-col gap-[10px]">
+            <label for="Quantité"> Quantité </label>
+            <input type="number" id="mQuantite" class="h-[40px] rounded-[10px] p-[10px]" placeholder="quantité">
+          </div>
+
+            <div class="flex flex-col gap-[10px]">
+              <label for="Prix unitaire (DH)">Prix unitaire (DH)</label>
+              <input type="number" name="" id="mPrixuntaire"  class="h-[40px] rounded-[10px] p-[10px]" placeholder="prix">
+            </div>
+
+          </div>
+          <div class="flex flex-col ">
+              <label for="URL" >URL image (optionnel)</label>
+              <input type="text"  id="mURL" class="h-[40px] rounded-[10px] p-[10px]" placeholder="https://..." >
+            </div>
+
+          <div id="btn" class="flex gap-[20px]">
+            <button type="submit" id="Modifeir" class=" h-[40px] w-[150px] rounded-[10px] bg-green-600 font-semibold text-green-300" > Modifier </button>
+            <button id="anuuler"  class=" h-[40px] w-[150px] rounded-[10px] border-[4px] border-red-500 font-semibold text-red-500 hover:bg-red-300"> Annuler </button>
+          </div>
+        </form>
+      </dialog>
+
+
+      <dialog>
+        <div>
+          <h1></h1>
+        </div>
+        <button></button>
+        <button></button>
+        <div>
+
+        </div>
+      </dialog>
 
 
     </main>
