@@ -1,11 +1,15 @@
+import { sameprice, samestock, sametype } from "./util.js";
+
+
+
 export function afichagecart(object) {
   const divprincepal = document.getElementById("carts");
   divprincepal.innerHTML = "";
   for (let e of object) {
     const div = document.createElement("div");
     div.className = "everycart";
-    div.innerHTML = `<div name="${e.category}" id="${e.id} exposition="${e.exposition}"
-            id=""
+    div.innerHTML = `<div name="${e.category}"  exposition="${e.exposition}"
+            id="${e.id}"
             class="cart h-[400px] w-full flex flex-col rounded-[10px] overflow-hidden">
             <div id="img" class="h-1/2 w-full">
               <img
@@ -49,6 +53,12 @@ export function afichagecart(object) {
           )
         )
           e.target.closest(".everycart").remove();
+          const idofcart = e.target.closest(".cart").id
+          let objettow = object.filter(ar => ar.id !== idofcart)
+          console.log(objettow.length)
+          sameprice(objettow)
+          samestock(objettow)
+          sametype(objettow)
       }
     });
   });
@@ -225,6 +235,9 @@ export function ajoutecart(objet) {
     objet.push(arr);
     afichagecart(objet);
     Modifier(objet);
+    sameprice(objet)
+    samestock(objet)
+    sametype(objet)
     dailog.close();
     form.reset();
   });
@@ -284,10 +297,6 @@ export function Modifier(objet) {
       alert("Exposition invalide");
       return;
     }
-    // if (!/^$|^[a-zA-Z -]{3,60}$/.test(newExpositio)) {
-    //   alert("Exposition invalide");
-    //   return;
-    // }
     if (!/^[0-9]+$/.test(newQuantity)) {
       alert("Quantité invalide");
       return;

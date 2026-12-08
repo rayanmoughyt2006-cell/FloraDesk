@@ -1,19 +1,24 @@
 export function sameprice(objet) {
   const totalprix = document.getElementById("totalvalue");
+  totalprix.innerHTML = ""
   let temp = objet.filter((ar) => ar.quantity > 0);
   let total = temp.reduce((acc, curr) => acc + curr.price * curr.quantity, 0);
-  const p = document.createElement("p");
-  const p2 = document.createElement("p");
-  p.classList = "text-green-200 text-3xl font-serif p-[10px]";
+
+   const p = document.createElement("p")
+  const p2 = document.createElement("p")
   p.textContent = `Valeur totale`;
   p2.textContent = `${total} DH`;
+  p.classList = "text-green-200 text-3xl font-serif p-[10px]";
   p2.classList = " text-green-300 text-3xl font-serif p-[10px]";
   totalprix.append(p, p2);
 }
 
 export function samestock(objet) {
   const totalstock = document.getElementById("totalStock");
+  totalstock.innerHTML = ""
   let total = objet.reduce((acc, curr) => acc + curr.quantity, 0);
+
+
   const p = document.createElement("p");
   const p2 = document.createElement("p");
 
@@ -26,6 +31,7 @@ export function samestock(objet) {
 
 export function sametype(objet) {
   const totaltype = document.getElementById("totaltype");
+  totaltype.innerHTML = ""
   const p = document.createElement("p");
   const p2 = document.createElement("p");
   let total = objet.filter((ar) => ar.quantity !== 0);
